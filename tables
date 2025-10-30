@@ -1,0 +1,42 @@
+CREATE TABLE department (  
+    DeptId INT PRIMARY KEY NOT NULL,  
+    DeptName VARCHAR(25) CHECK (DeptName IN ('Accounts', 'Sales', 'Technical', 'HR', 'R&D')),  
+    DeptLoc VARCHAR(25)  
+);
+
+CREATE TABLE Employee(   
+    EmpId int PRIMARY KEY,   
+    EmpName varchar(50),   
+    DoB date,   
+    DoJ date,   
+    Job varchar(25),   
+    Salary int,   
+    DeptId int not null, Foreign Key(DeptId) references Department(DeptId));
+
+CREATE TABLE product(  
+    ProdId VARCHAR(10) PRIMARY KEY CHECK (ProdId LIKE 'P%'),  
+    ProdName VARCHAR(255) DEFAULT NULL,  
+    Price INT NOT NULL  
+);
+CREATE TABLE Sales (
+    SalesId INT PRIMARY KEY, 
+    SalesDate DATETIME DEFAULT CURRENT_TIMESTAMP, 
+    Quantity INT NOT NULL, 
+    EmpId INT, 
+    ProdId VARCHAR(10),
+    FOREIGN KEY (EmpId) REFERENCES Employee(EmpId),
+    FOREIGN KEY (ProdId) REFERENCES Product(ProdId)
+);
+
+
+INSERT INTO Department (DeptId, DeptName, DeptLoc)  
+VALUES (1, 'Technical', 'Bangalore');
+
+INSERT INTO Employee (EmpId, EmpName, DoB, DoJ, Job, Salary, DeptId)  
+VALUES (101, 'Arjun', '1998-07-15', '2022-03-01', 'Developer', 60000, 1);
+
+INSERT INTO Product (ProdId, ProdName, Price)  
+VALUES ('P101', 'Laptop', 55000);
+
+INSERT INTO Sales (SalesId, SalesDate, Quantity, EmpId, ProdId)  
+VALUES (1, '2025-10-30 10:00:00', 3, 101, 'P101');
